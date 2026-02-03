@@ -220,7 +220,7 @@ else
     git diff --color=always ${DIFF_FLAGS} "${COMPARE_SHA}" "${CURRENT_SHA}" > "${TEMP_MD}"
 fi
 
-buildkite-agent annotate "$(cat "${TEMP_MD}")" \
+cat $TEMP_MD | buildkite-agent annotate \
     --context "${PLUGIN_CONTEXT}" \
     --style "info" \
     --append
